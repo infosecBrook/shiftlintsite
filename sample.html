@@ -8,13 +8,14 @@
     <link rel="stylesheet" href="site.css">
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="demo-banner">SYNTHETIC DEMONSTRATION — NOT A REAL CUSTOMER ENVIRONMENT</div>
     <nav class="utility wrap no-print" aria-label="Report navigation">
       <strong>SHIFTLINT / SAMPLE REPORT</strong>
       <span><a href="index.html">Product page</a> / <a href="#findings">Findings</a></span>
     </nav>
 
-    <main>
+    <main id="main-content">
       <section class="hero wrap">
         <div>
           <p class="kicker">Static migration preflight / samplecompany</p>
@@ -37,8 +38,8 @@
           <p class="eyebrow">Coverage</p>
           <h2>What this demonstration accounts for</h2>
           <div class="stats">
-            <div class="stat"><strong>10</strong> files inventoried</div>
-            <div class="stat"><strong>9</strong> configuration surfaces represented</div>
+            <div class="stat" data-count="inventory"><strong>11</strong> files inventoried</div>
+            <div class="stat" data-count="surfaces"><strong>10</strong> configuration surfaces represented</div>
             <div class="stat"><strong>0</strong> files executed or modified</div>
           </div>
           <p>
@@ -57,96 +58,96 @@
           <div class="finding-list">
             <article class="finding">
               <div class="finding-head"><strong>SL-A001</strong><h3>Agent cannot upgrade directly to 5.0</h3><span class="status">BLOCKED</span></div>
-              <div class="finding-body"><p class="path">agent/VERSION:1</p><pre>WAZUH_VERSION="v4.13.2"</pre><p>Agents earlier than 4.14.0 require an intermediate upgrade to 4.14.x before 5.0.</p></div>
+              <div class="finding-body"><p class="path">agent/VERSION:1</p><pre>WAZUH_VERSION="v4.13.2"</pre><p>Agents earlier than 4.14.0 require an intermediate upgrade to 4.14.x before 5.0.</p><p class="source-ref">Official source: <a href="#source-agent">wazuh-upgrade-4x-to-5x</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-A002</strong><h3>Deprecated agent manager element</h3><span class="status">REVIEW REQUIRED</span></div>
-              <div class="finding-body"><p class="path">agent/etc/ossec.conf:3</p><pre>&lt;server&gt;</pre><p>Replace the deprecated client <code>server</code> element with <code>manager</code>.</p></div>
+              <div class="finding-body"><p class="path">agent/etc/ossec.conf:3</p><pre>&lt;server&gt;</pre><p>Replace the deprecated client <code>server</code> element with <code>manager</code>.</p><p class="source-ref">Official source: <a href="#source-agent">wazuh-upgrade-4x-to-5x</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-A003</strong><h3>Agent protocol setting is ignored</h3><span class="status">REVIEW REQUIRED</span></div>
-              <div class="finding-body"><p class="path">agent/etc/ossec.conf:6</p><pre>&lt;protocol&gt;udp&lt;/protocol&gt;</pre><p>Wazuh 5 uses TCP for this connection and ignores the legacy protocol option. Confirm firewall and transport expectations.</p></div>
+              <div class="finding-body"><p class="path">agent/etc/ossec.conf:6</p><pre>&lt;protocol&gt;udp&lt;/protocol&gt;</pre><p>Wazuh 5 uses TCP for this connection and ignores the legacy protocol option. Confirm firewall and transport expectations.</p><p class="source-ref">Official source: <a href="#source-agent">wazuh-upgrade-4x-to-5x</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-A004</strong><h3>Removed agent syscheck setting</h3><span class="status">BLOCKED</span></div>
-              <div class="finding-body"><p class="path">agent/etc/ossec.conf:11</p><pre>&lt;scan_on_start&gt;yes&lt;/scan_on_start&gt;</pre><p>The element is invalid in the documented 5.0 agent configuration and must be removed.</p></div>
+              <div class="finding-body"><p class="path">agent/etc/ossec.conf:11</p><pre>&lt;scan_on_start&gt;yes&lt;/scan_on_start&gt;</pre><p>The element is invalid in the documented 5.0 agent configuration and must be removed.</p><p class="source-ref">Official source: <a href="#source-agent">wazuh-upgrade-4x-to-5x</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-M001</strong><h3>Manager uses the 4.x path and filename</h3><span class="status">BLOCKED</span></div>
-              <div class="finding-body"><p class="path">manager/var/ossec/etc/ossec.conf:1</p><pre>manager/var/ossec/etc/ossec.conf</pre><p>Wazuh 5 uses <code>/var/wazuh-manager/etc/wazuh-manager.conf</code>. Reapply customizations to the new default file; do not copy the old file over it.</p></div>
+              <div class="finding-body"><p class="path">manager/var/ossec/etc/ossec.conf:1</p><pre>manager/var/ossec/etc/ossec.conf</pre><p>Wazuh 5 uses <code>/var/wazuh-manager/etc/wazuh-manager.conf</code>. Reapply customizations to the new default file; do not copy the old file over it.</p><p class="source-ref">Official source: <a href="#source-manager">wazuh-manager-configuration-migration</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-M002</strong><h3>Manager uses the 4.x XML root</h3><span class="status">BLOCKED</span></div>
-              <div class="finding-body"><p class="path">manager/var/ossec/etc/ossec.conf:1</p><pre>&lt;ossec_config&gt;</pre><p>The Wazuh 5 manager root element is <code>wazuh_config</code>.</p></div>
+              <div class="finding-body"><p class="path">manager/var/ossec/etc/ossec.conf:1</p><pre>&lt;ossec_config&gt;</pre><p>The Wazuh 5 manager root element is <code>wazuh_config</code>.</p><p class="source-ref">Official source: <a href="#source-manager">wazuh-manager-configuration-migration</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-M003</strong><h3>Removed manager global setting</h3><span class="status">BLOCKED</span></div>
-              <div class="finding-body"><p class="path">manager/var/ossec/etc/ossec.conf:3</p><pre>&lt;email_notification&gt;yes&lt;/email_notification&gt;</pre><p>The documented 5.0 manager global parser accepts only the two agent-disconnection timing elements. Other global elements cause startup errors.</p></div>
+              <div class="finding-body"><p class="path">manager/var/ossec/etc/ossec.conf:3</p><pre>&lt;email_notification&gt;yes&lt;/email_notification&gt;</pre><p>The documented 5.0 manager global parser accepts only the two agent-disconnection timing elements. Other global elements cause startup errors.</p><p class="source-ref">Official source: <a href="#source-manager">wazuh-manager-configuration-migration</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-R001</strong><h3>Custom rule depends on parent chaining</h3><span class="status">BLOCKED</span></div>
-              <div class="finding-body"><p class="path">manager/var/ossec/etc/rules/local_rules.xml:7</p><pre>&lt;if_sid&gt;110000&lt;/if_sid&gt;</pre><p>Wazuh 5 rules are self-contained; <code>if_sid</code> chaining is not supported and requires redesign.</p></div>
+              <div class="finding-body"><p class="path">manager/var/ossec/etc/rules/local_rules.xml:7</p><pre>&lt;if_sid&gt;110000&lt;/if_sid&gt;</pre><p>Wazuh 5 rules are self-contained; <code>if_sid</code> chaining is not supported and requires redesign.</p><p class="source-ref">Official source: <a href="#source-rules">wazuh-rules-4x-to-5x</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-R002</strong><h3>Custom rule uses correlation fields</h3><span class="status">BLOCKED</span></div>
               <div class="finding-body"><p class="path">manager/var/ossec/etc/rules/local_rules.xml:11–13</p><pre>&lt;rule id="110002" level="12" frequency="5" timeframe="60"&gt;
-  &lt;if_matched_sid&gt;110001&lt;/if_matched_sid&gt;</pre><p>Frequency, timeframe, and matched-rule correlation are not natively supported in the 5.x rule format. Record this as a detection gap until separately redesigned.</p></div>
+  &lt;if_matched_sid&gt;110001&lt;/if_matched_sid&gt;</pre><p>Frequency, timeframe, and matched-rule correlation are not natively supported in the 5.x rule format. Record this as a detection gap until separately redesigned.</p><p class="source-ref">Official source: <a href="#source-rules">wazuh-rules-4x-to-5x</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-R003</strong><h3>Rule-level CDB lookup requires redesign</h3><span class="status">BLOCKED</span></div>
-              <div class="finding-body"><p class="path">manager/var/ossec/etc/rules/local_rules.xml:18</p><pre>&lt;list field="srcip" lookup="address_match_key"&gt;etc/lists/threat_hosts&lt;/list&gt;</pre><p>Rule-level CDB lookups move to KVDB-backed decoder stages in 5.x.</p></div>
+              <div class="finding-body"><p class="path">manager/var/ossec/etc/rules/local_rules.xml:18</p><pre>&lt;list field="srcip" lookup="address_match_key"&gt;etc/lists/threat_hosts&lt;/list&gt;</pre><p>Rule-level CDB lookups move to KVDB-backed decoder stages in 5.x.</p><p class="source-ref">Official sources: <a href="#source-rules">wazuh-rules-4x-to-5x</a>, <a href="#source-cdb">wazuh-cdb-to-kvdb</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-D001</strong><h3>Custom XML decoder needs manual inventory and migration</h3><span class="status">REVIEW REQUIRED</span></div>
-              <div class="finding-body"><p class="path">manager/var/ossec/etc/decoders/local_decoder.xml:1</p><pre>&lt;decoder name="sampleapp"&gt;</pre><p>Preserve sample logs and field expectations, then redesign this custom 4.x decoder as 5.x integration content. Static inventory cannot prove equivalent event normalization.</p></div>
+              <div class="finding-body"><p class="path">manager/var/ossec/etc/decoders/local_decoder.xml:1</p><pre>&lt;decoder name="sampleapp"&gt;</pre><p>Preserve sample logs and field expectations, then redesign this custom 4.x decoder as 5.x integration content. Static inventory cannot prove equivalent event normalization.</p><p class="source-ref">Official sources: <a href="#source-rules">wazuh-rules-4x-to-5x</a>, <a href="#source-engine">wazuh-engine-introduction</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-S001</strong><h3>SCA policy selects the legacy regex engine</h3><span class="status">BLOCKED</span></div>
-              <div class="finding-body"><p class="path">manager/var/ossec/etc/sca/sample_policy.yml:6</p><pre>regex_type: osregex</pre><p>Wazuh 5 evaluates SCA expressions with PCRE2 and ignores <code>regex_type</code>. Review and rewrite OSRegex-dependent patterns.</p></div>
+              <div class="finding-body"><p class="path">manager/var/ossec/etc/sca/sample_policy.yml:6</p><pre>regex_type: osregex</pre><p>Wazuh 5 evaluates SCA expressions with PCRE2 and ignores <code>regex_type</code>. Review and rewrite OSRegex-dependent patterns.</p><p class="source-ref">Official source: <a href="#source-sca">wazuh-sca-policies-4x-to-5x</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-S002</strong><h3>SCA policy uses legacy metadata shapes</h3><span class="status">REVIEW REQUIRED</span></div>
               <div class="finding-body"><p class="path">manager/var/ossec/etc/sca/sample_policy.yml:8,15–18</p><pre>title: Check fictional operating system
 compliance:
-  - pci_dss_v4.0: ["2.2.6"]</pre><p>Rename deprecated titles, normalize compliance into the supported object form, and move MITRE metadata into its dedicated object.</p></div>
+  - pci_dss_v4.0: ["2.2.6"]</pre><p>Rename deprecated titles, normalize compliance into the supported object form, and move MITRE metadata into its dedicated object.</p><p class="source-ref">Official source: <a href="#source-sca">wazuh-sca-policies-4x-to-5x</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-C001</strong><h3>CDB list must become KVDB content</h3><span class="status">BLOCKED</span></div>
               <div class="finding-body"><p class="path">manager/var/ossec/etc/lists/threat_hosts:1–2</p><pre>192.0.2.44:synthetic-test-host
-198.51.100.0/24:synthetic-test-network</pre><p>CDB lists are not carried over automatically. Exact keys can become KVDB content; CIDR entries require explicit review because subnet lookup has no direct KVDB equivalent.</p></div>
+198.51.100.0/24:synthetic-test-network</pre><p>CDB lists are not carried over automatically. Exact keys can become KVDB content; CIDR entries require explicit review because subnet lookup has no direct KVDB equivalent.</p><p class="source-ref">Official source: <a href="#source-cdb">wazuh-cdb-to-kvdb</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-F001</strong><h3>Filebeat configuration has no direct 5.x home</h3><span class="status">BLOCKED</span></div>
-              <div class="finding-body"><p class="path">filebeat/filebeat.yml:1</p><pre>output.elasticsearch:</pre><p>Wazuh 5 replaces Filebeat with the built-in Indexer Connector. Carry over only the documented hosts, credentials, and TLS certificate values to their new locations.</p></div>
+              <div class="finding-body"><p class="path">filebeat/filebeat.yml:1</p><pre>output.elasticsearch:</pre><p>Wazuh 5 replaces Filebeat with the built-in Indexer Connector. Carry over only the documented hosts, credentials, and TLS certificate values to their new locations.</p><p class="source-ref">Official source: <a href="#source-filebeat">wazuh-filebeat-indexer-connector</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-F002</strong><h3>Certificate verification is disabled</h3><span class="status">BLOCKED</span></div>
-              <div class="finding-body"><p class="path">filebeat/filebeat.yml:6</p><pre>verification_mode: none</pre><p>The Indexer Connector verifies the server certificate. Provide a valid CA and validate the certificate chain.</p></div>
+              <div class="finding-body"><p class="path">filebeat/filebeat.yml:6</p><pre>verification_mode: none</pre><p>The Indexer Connector verifies the server certificate. Provide a valid CA and validate the certificate chain.</p><p class="source-ref">Official source: <a href="#source-filebeat">wazuh-filebeat-indexer-connector</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-I001</strong><h3>Indexer contains a removed OpenSearch setting</h3><span class="status">BLOCKED</span></div>
-              <div class="finding-body"><p class="path">indexer/opensearch.yml:4</p><pre>compatibility.override_main_response_version: true</pre><p>This legacy Filebeat compatibility setting was removed in OpenSearch 3.0. The official migration guide states that a node retaining it will not boot.</p></div>
+              <div class="finding-body"><p class="path">indexer/opensearch.yml:4</p><pre>compatibility.override_main_response_version: true</pre><p>This legacy Filebeat compatibility setting was removed in OpenSearch 3.0. The official migration guide states that a node retaining it will not boot.</p><p class="source-ref">Official source: <a href="#source-indexer">wazuh-indexer-plugins-migration</a></p></div>
             </article>
 
             <article class="finding">
               <div class="finding-head"><strong>SL-X001</strong><h3>Integration references the legacy alert file path</h3><span class="status">REVIEW REQUIRED</span></div>
-              <div class="finding-body"><p class="path">integrations/sample_alert_reader.sh:3</p><pre>ALERT_FILE="/var/ossec/logs/alerts/alerts.json"</pre><p>Inventory only: the script was not executed. Official issue 29925 documents migration design work around consumers of <code>alerts.log/json</code>. Confirm the final Wazuh 5 output contract and redesign this integration manually.</p></div>
+              <div class="finding-body"><p class="path">integrations/sample_alert_reader.sh:3</p><pre>ALERT_FILE="/var/ossec/logs/alerts/alerts.json"</pre><p>Inventory only: the script was not executed. Official issue 29925 documents migration design work around consumers of <code>alerts.log/json</code>. Confirm the final Wazuh 5 output contract and redesign this integration manually.</p><p class="source-ref">Official source: <a href="#source-alert-file">wazuh-issue-29925</a></p></div>
             </article>
           </div>
         </div>
@@ -155,9 +156,11 @@ compliance:
       <section class="section">
         <div class="wrap">
           <p class="eyebrow">Inventory</p>
-          <h2>Files represented in the synthetic bundle</h2>
+          <h2 id="inventory-title">Files represented in the synthetic bundle</h2>
+          <div class="table-region" role="region" aria-labelledby="inventory-title" tabindex="0">
           <table class="inventory">
-            <thead><tr><th>Surface</th><th>Path</th><th>Disposition</th></tr></thead>
+            <caption>Eleven operational fixture files grouped into ten configuration surfaces</caption>
+            <thead><tr><th scope="col">Surface</th><th scope="col">Path</th><th scope="col">Disposition</th></tr></thead>
             <tbody>
               <tr><td>Agent version</td><td>agent/VERSION</td><td>Analyzed</td></tr>
               <tr><td>Agent configuration</td><td>agent/etc/ossec.conf</td><td>Analyzed</td></tr>
@@ -172,6 +175,7 @@ compliance:
               <tr><td>Dashboard export</td><td>dashboard/export.ndjson</td><td>Inventoried; compatibility not assessed</td></tr>
             </tbody>
           </table>
+          </div>
         </div>
       </section>
 
@@ -195,19 +199,20 @@ compliance:
 
       <section class="section">
         <div class="wrap">
-          <p class="eyebrow">Official source citations / plain text</p>
+          <p class="eyebrow">Official source citations</p>
           <h2>Sources supporting this demonstration</h2>
           <ul class="sources">
-            <li>wazuh-upgrade-4x-to-5x — https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/upgrade-4x-to-5x.md</li>
-            <li>wazuh-manager-configuration-migration — https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/manager-configuration-migration.md</li>
-            <li>wazuh-rules-4x-to-5x — https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/rules-4x-to-5x.md</li>
-            <li>wazuh-sca-policies-4x-to-5x — https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/sca-policies-4x-to-5x.md</li>
-            <li>wazuh-cdb-to-kvdb — https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/cdb-to-kvdb-migration.md</li>
-            <li>wazuh-filebeat-indexer-connector — https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/filebeat-to-indexer-connector.md</li>
-            <li>wazuh-indexer-plugins-migration — https://github.com/wazuh/wazuh-indexer-plugins/blob/main/docs/guide/migration/index.md</li>
-            <li>wazuh-issue-29925 — https://github.com/wazuh/wazuh/issues/29925</li>
+            <li id="source-agent"><strong>wazuh-upgrade-4x-to-5x</strong> — <a href="https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/upgrade-4x-to-5x.md" target="_blank" rel="noopener noreferrer">Wazuh agent migration guide</a></li>
+            <li id="source-manager"><strong>wazuh-manager-configuration-migration</strong> — <a href="https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/manager-configuration-migration.md" target="_blank" rel="noopener noreferrer">Wazuh manager configuration migration guide</a></li>
+            <li id="source-rules"><strong>wazuh-rules-4x-to-5x</strong> — <a href="https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/rules-4x-to-5x.md" target="_blank" rel="noopener noreferrer">Wazuh rules migration guide</a></li>
+            <li id="source-engine"><strong>wazuh-engine-introduction</strong> — <a href="https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/engine-introduction.md" target="_blank" rel="noopener noreferrer">Wazuh Engine introduction</a></li>
+            <li id="source-sca"><strong>wazuh-sca-policies-4x-to-5x</strong> — <a href="https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/sca-policies-4x-to-5x.md" target="_blank" rel="noopener noreferrer">Wazuh SCA migration guide</a></li>
+            <li id="source-cdb"><strong>wazuh-cdb-to-kvdb</strong> — <a href="https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/cdb-to-kvdb-migration.md" target="_blank" rel="noopener noreferrer">Wazuh CDB-to-KVDB migration guide</a></li>
+            <li id="source-filebeat"><strong>wazuh-filebeat-indexer-connector</strong> — <a href="https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/filebeat-to-indexer-connector.md" target="_blank" rel="noopener noreferrer">Wazuh Filebeat-to-Indexer-Connector guide</a></li>
+            <li id="source-indexer"><strong>wazuh-indexer-plugins-migration</strong> — <a href="https://github.com/wazuh/wazuh-indexer-plugins/blob/main/docs/guide/migration/index.md" target="_blank" rel="noopener noreferrer">Wazuh indexer migration guide</a></li>
+            <li id="source-alert-file"><strong>wazuh-issue-29925</strong> — <a href="https://github.com/wazuh/wazuh/issues/29925" target="_blank" rel="noopener noreferrer">Official Wazuh issue 29925</a></li>
           </ul>
-          <p>Sources reviewed for this synthetic preview on 2026-08-11. Citations are text, not loaded web assets.</p>
+          <p>Sources reviewed for this synthetic preview on 2026-08-11. Links open official source material; no external page assets are loaded by this report.</p>
         </div>
       </section>
 

@@ -4,31 +4,43 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A local static preflight audit for Wazuh 4.x to 5.x migrations.">
+    <meta property="og:title" content="Shiftlint — Wazuh 5 migration preflight">
+    <meta property="og:description" content="A local static preflight audit for Wazuh 4.x to 5.x migrations.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://infosecbrook.github.io/shiftlintsite/">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://infosecbrook.github.io/shiftlintsite/">
     <title>Shiftlint — Wazuh 5 migration preflight</title>
     <link rel="stylesheet" href="site.css">
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <nav class="utility wrap" aria-label="Primary navigation">
       <strong>SHIFTLINT / MIGRATION PREFLIGHT</strong>
       <span><a href="#scope">Scope</a> / <a href="sample.html">Sample report</a></span>
     </nav>
 
-    <main>
+    <main id="main-content">
       <section class="hero wrap" aria-labelledby="headline">
         <div>
           <p class="kicker">Wazuh 4.x → 5.x / static audit</p>
           <h1 id="headline">Know what breaks before Wazuh 5.</h1>
           <p class="lede">
-            Send a sanitized configuration bundle. Receive a file-by-file inventory,
+            Prepare a sanitized configuration bundle. Receive a file-by-file inventory,
             file-and-line migration findings, and a manual checklist for the work ahead.
           </p>
+          <p class="notice">
+            Do not email or attach configuration files. The initial message is only used to
+            confirm pilot fit and scope.
+          </p>
           <div class="actions">
-            <a class="button" href="mailto:infosecbrook@gmail.com?subject=Shiftlint%20founder%20pilot%20request&amp;body=Hello%2C%0A%0AI%20am%20interested%20in%20the%20Shiftlint%20Wazuh%204-to-5%20founder%20pilot.%0A%0ACurrent%20Wazuh%20version%3A%0ANumber%20of%20environments%3A%0AApproximate%20number%20of%20agents%3A%0AApproximate%20number%20of%20custom%20rules%3A%0AApproximate%20number%20of%20custom%20decoders%3A%0AExpected%20migration%20window%3A%0A%0AI%20understand%20that%20Shiftlint%20is%20a%20static%20preflight%20assessment%20and%20does%20not%20certify%20that%20an%20environment%20is%20safe%20to%20migrate.">Request a founder audit</a>
+            <a class="button" href="mailto:YOUR_EMAIL_ADDRESS?subject=Shiftlint%20founder%20pilot%20request&amp;body=Hello%2C%0A%0APlease%20do%20not%20attach%20or%20send%20configuration%20files%20with%20this%20inquiry.%20This%20message%20is%20only%20to%20determine%20founder-pilot%20fit%20and%20scope.%0A%0AI%20am%20interested%20in%20the%20Shiftlint%20Wazuh%204-to-5%20founder%20pilot.%0A%0ACurrent%20Wazuh%20version%3A%0ANumber%20of%20environments%3A%0AApproximate%20number%20of%20agents%3A%0AApproximate%20number%20of%20custom%20rules%3A%0AApproximate%20number%20of%20custom%20decoders%3A%0AExpected%20migration%20window%3A%0A%0AI%20understand%20that%20Shiftlint%20is%20a%20static%20preflight%20assessment%20and%20does%20not%20certify%20that%20an%20environment%20is%20safe%20to%20migrate.">Request founder-pilot access</a>
             <a class="button secondary" href="sample.html">Read the sample report</a>
           </div>
         </div>
         <aside class="panel" aria-label="Founder offer">
           <p class="eyebrow">Founder pilot</p>
+          <p><strong>Founder pilot in development. Request access before preparing or sharing any configuration.</strong></p>
           <p class="price">$49 per environment.</p>
           <p><strong>No actionable finding, no charge.</strong></p>
           <p>One sanitized bundle. One static report. No conversion and no safety certification.</p>
@@ -69,10 +81,11 @@
             <h2>Your configuration stays under your control</h2>
           </div>
           <div>
-            <p class="lede">Local processing. No credentials. No uploads. No script execution.</p>
+            <p class="lede">Planned local processing. No credentials. No uploads. No script execution.</p>
             <p>
-              Supply a sanitized directory or ZIP. Customer files are treated as untrusted,
-              inspected read-only, and never imported, sourced, executed, or sent to a Wazuh API.
+              “No uploads” means the planned Shiftlint CLI will process a sanitized directory or
+              ZIP on the operator's machine. The bundle will not be transferred to a Shiftlint web
+              service. This landing page does not scan or accept configuration files.
             </p>
           </div>
         </div>
@@ -109,8 +122,12 @@
               that the covered checks found no static blocker.
             </p>
             <div class="actions">
-              <a class="button" href="mailto:infosecbrook@gmail.com?subject=Shiftlint%20founder%20pilot%20request&amp;body=Hello%2C%0A%0AI%20am%20interested%20in%20the%20Shiftlint%20Wazuh%204-to-5%20founder%20pilot.%0A%0ACurrent%20Wazuh%20version%3A%0ANumber%20of%20environments%3A%0AApproximate%20number%20of%20agents%3A%0AApproximate%20number%20of%20custom%20rules%3A%0AApproximate%20number%20of%20custom%20decoders%3A%0AExpected%20migration%20window%3A%0A%0AI%20understand%20that%20Shiftlint%20is%20a%20static%20preflight%20assessment%20and%20does%20not%20certify%20that%20an%20environment%20is%20safe%20to%20migrate.">Request a founder audit</a>
+              <a class="button" href="mailto:YOUR_EMAIL_ADDRESS?subject=Shiftlint%20founder%20pilot%20request&amp;body=Hello%2C%0A%0APlease%20do%20not%20attach%20or%20send%20configuration%20files%20with%20this%20inquiry.%20This%20message%20is%20only%20to%20determine%20founder-pilot%20fit%20and%20scope.%0A%0AI%20am%20interested%20in%20the%20Shiftlint%20Wazuh%204-to-5%20founder%20pilot.%0A%0ACurrent%20Wazuh%20version%3A%0ANumber%20of%20environments%3A%0AApproximate%20number%20of%20agents%3A%0AApproximate%20number%20of%20custom%20rules%3A%0AApproximate%20number%20of%20custom%20decoders%3A%0AExpected%20migration%20window%3A%0A%0AI%20understand%20that%20Shiftlint%20is%20a%20static%20preflight%20assessment%20and%20does%20not%20certify%20that%20an%20environment%20is%20safe%20to%20migrate.">Request founder-pilot access</a>
             </div>
+            <p class="notice">
+              Do not email or attach configuration files. The inquiry only confirms pilot fit and
+              scope.
+            </p>
           </div>
         </div>
       </section>

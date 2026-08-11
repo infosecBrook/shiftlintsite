@@ -14,6 +14,8 @@ body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.55
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 3px; }
 a:focus-visible { outline: 3px double var(--ink); outline-offset: 3px; }
+.skip-link { position: fixed; z-index: 10; top: 0.5rem; left: 0.5rem; padding: 0.6rem; border: 1px solid var(--ink); background: var(--paper); transform: translateY(-200%); }
+.skip-link:focus { transform: translateY(0); }
 code, pre { font: inherit; }
 code { overflow-wrap: anywhere; }
 pre { margin: 0; padding: 0.75rem; overflow-x: auto; border: 1px solid var(--ink); white-space: pre-wrap; }
@@ -27,6 +29,7 @@ h1 { max-width: 14ch; margin-bottom: 1.5rem; font-size: clamp(2.6rem, 8vw, 6.5re
 h2 { font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1.05; }
 h3 { font-size: 1rem; }
 .lede { max-width: 58ch; font-size: clamp(1.05rem, 2vw, 1.3rem); }
+.notice { max-width: 64ch; padding: 0.75rem; border: 1px solid var(--ink); font-weight: 700; }
 .panel, .finding, .stat, .checklist li { border: 1px solid var(--ink); }
 .panel { padding: 1rem; align-self: start; }
 .price { margin: 0.25rem 0; font-size: 2rem; font-weight: 700; }
@@ -47,12 +50,19 @@ h3 { font-size: 1rem; }
 .finding-body p:last-child { margin-bottom: 0; }
 .status { font-weight: 700; white-space: nowrap; }
 .path { color: var(--muted); overflow-wrap: anywhere; }
-.inventory { width: 100%; border-collapse: collapse; }
+.inventory { width: 100%; min-width: 48rem; border-collapse: collapse; }
+.table-region { max-width: 100%; overflow-x: auto; border: 1px solid var(--ink); }
+.table-region:focus-visible { outline: 3px double var(--ink); outline-offset: 3px; }
+.inventory caption { padding: 0.55rem; border: 1px solid var(--ink); border-bottom: 0; font-weight: 700; text-align: left; }
 .inventory th, .inventory td { padding: 0.55rem; border: 1px solid var(--ink); text-align: left; vertical-align: top; }
 .checklist { display: grid; gap: 0.7rem; }
 .checklist li { padding: 0.8rem; }
 .sources li { margin-bottom: 0.75rem; overflow-wrap: anywhere; }
 footer { padding: 2rem 0; font-size: 0.82rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 
 @media (max-width: 760px) {
   .hero, .section-grid { grid-template-columns: 1fr; }
@@ -67,15 +77,15 @@ footer { padding: 2rem 0; font-size: 0.82rem; }
   :root { font-size: 10pt; }
   body { color: #000; background: #fff; }
   .wrap { width: 100%; }
-  .utility, .actions, .no-print { display: none; }
+  .utility, .actions, .no-print, .skip-link { display: none; }
   .demo-banner { display: block; margin-bottom: 0.3in; border: 2px solid #000; background: #fff; color: #000; }
   .hero, .section { padding: 0.2in 0; }
   .hero, .section-grid { grid-template-columns: 1fr; gap: 0.15in; }
   h1 { font-size: 28pt; }
   h2 { font-size: 17pt; }
   .finding, .stat, .panel, pre, .inventory th, .inventory td { border-color: #000; }
+  .inventory { min-width: 0; }
   a { text-decoration: none; }
   .finding-list { gap: 0.12in; }
   footer { padding-bottom: 0; }
 }
-
